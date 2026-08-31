@@ -6,92 +6,166 @@ import {
     Lock,
     RotateCcwKey,
     Sparkles,
-    MoveRight,
+    MoveRight
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 function Signup() {
+
     const navigate = useNavigate();
 
     const [form, setForm] = useState({
         name: "",
         email: "",
-        phone: "",
+        contact: "",
+        age: "",
+        gender: "",
+        address: "",
+        city: "",
+        state: "",
         password: "",
-        confirmPassword: "",
+        confirmPassword: ""
     });
 
     const [errors, setErrors] = useState({});
 
+
+    // Input change
     const handleChange = (e) => {
+
         const { name, value } = e.target;
 
         setForm({
             ...form,
-            [name]: value,
+            [name]: value
         });
 
         setErrors({
             ...errors,
-            [name]: "",
+            [name]: ""
         });
     };
 
+
+    // Validation
     const validateForm = () => {
+
         const newErrors = {};
 
+
+        // Name
         if (!form.name.trim()) {
             newErrors.name = "Full name is required";
-        } else if (form.name.trim().length < 3) {
+        }
+        else if (form.name.trim().length < 3) {
             newErrors.name = "Name must contain at least 3 characters";
         }
 
+
+        // Email
         if (!form.email.trim()) {
             newErrors.email = "Email is required";
-        } else if (
+        }
+        else if (
             !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)
         ) {
             newErrors.email = "Enter a valid email address";
         }
 
-        if (!form.phone.trim()) {
-            newErrors.phone = "Phone number is required";
-        } else if (!/^[6-9]\d{9}$/.test(form.phone)) {
-            newErrors.phone = "Enter a valid 10 digit phone number";
+
+        // Contact
+        if (!form.contact.trim()) {
+            newErrors.contact = "Contact number is required";
+        }
+        else if (!/^[6-9]\d{9}$/.test(form.contact)) {
+            newErrors.contact = "Enter a valid 10 digit phone number";
         }
 
+
+        // Age
+        if (!form.age) {
+            newErrors.age = "Age is required";
+        }
+        else if (Number(form.age) < 1 || Number(form.age) > 100) {
+            newErrors.age = "Enter a valid age";
+        }
+
+
+        // Gender
+        if (!form.gender) {
+            newErrors.gender = "Please select gender";
+        }
+
+
+        // Address
+        if (!form.address.trim()) {
+            newErrors.address = "Address is required";
+        }
+
+
+        // City
+        if (!form.city.trim()) {
+            newErrors.city = "City is required";
+        }
+
+
+        // State
+        if (!form.state.trim()) {
+            newErrors.state = "State is required";
+        }
+
+
+        // Password
         if (!form.password) {
             newErrors.password = "Password is required";
-        } else if (form.password.length < 8) {
-            newErrors.password = "Password must contain at least 8 characters";
+        }
+        else if (form.password.length < 8) {
+            newErrors.password =
+                "Password must contain at least 8 characters";
         }
 
+
+        // Confirm password
         if (!form.confirmPassword) {
-            newErrors.confirmPassword = "Confirm password is required";
-        } else if (form.password !== form.confirmPassword) {
-            newErrors.confirmPassword = "Passwords do not match";
+            newErrors.confirmPassword =
+                "Confirm password is required";
         }
+        else if (form.password !== form.confirmPassword) {
+            newErrors.confirmPassword =
+                "Passwords do not match";
+        }
+
 
         setErrors(newErrors);
 
         return Object.keys(newErrors).length === 0;
     };
 
+
+    // Submit
     const handleSubmit = (e) => {
+
         e.preventDefault();
 
         if (!validateForm()) {
             return;
         }
 
-        // Save signup data temporarily
-        localStorage.setItem("signupData", JSON.stringify(form));
 
-        
+        // Save all signup data temporarily
+        localStorage.setItem(
+            "signupData",
+            JSON.stringify(form)
+        );
+
+
+        // Go to Send OTP page
         navigate("/send-otp");
     };
 
+
     return (
+
         <div className="min-h-screen flex items-center justify-center bg-blue-50 p-5">
 
             <form
@@ -100,15 +174,24 @@ function Signup() {
             >
 
                 {/* Logo */}
+
                 <div className="flex justify-center">
+
                     <div className="flex items-center gap-3 bg-slate-300 px-4 py-3 rounded-lg font-bold">
+
                         <Sparkles size={22} />
+
                         <p>AuthPro</p>
+
                     </div>
+
                 </div>
 
+
                 {/* Heading */}
+
                 <div className="text-center">
+
                     <h2 className="text-3xl font-bold text-gray-800">
                         Create Your Account
                     </h2>
@@ -116,10 +199,14 @@ function Signup() {
                     <p className="text-gray-500 mt-2">
                         Sign up to get started securely
                     </p>
+
                 </div>
 
-                {/* Full Name */}
+
+                {/* Name */}
+
                 <div>
+
                     <div className="flex items-center gap-4">
 
                         <label className="w-40 font-medium">
@@ -143,6 +230,7 @@ function Signup() {
                             />
 
                         </div>
+
                     </div>
 
                     {errors.name && (
@@ -150,10 +238,14 @@ function Signup() {
                             {errors.name}
                         </p>
                     )}
+
                 </div>
 
+
                 {/* Email */}
+
                 <div>
+
                     <div className="flex items-center gap-4">
 
                         <label className="w-40 font-medium">
@@ -177,6 +269,7 @@ function Signup() {
                             />
 
                         </div>
+
                     </div>
 
                     {errors.email && (
@@ -184,14 +277,18 @@ function Signup() {
                             {errors.email}
                         </p>
                     )}
+
                 </div>
 
-                {/* Phone */}
+
+                {/* Contact */}
+
                 <div>
+
                     <div className="flex items-center gap-4">
 
                         <label className="w-40 font-medium">
-                            Phone Number :
+                            Contact :
                         </label>
 
                         <div className="relative flex-1">
@@ -203,8 +300,8 @@ function Signup() {
 
                             <input
                                 type="tel"
-                                name="phone"
-                                value={form.phone}
+                                name="contact"
+                                value={form.contact}
                                 onChange={handleChange}
                                 maxLength="10"
                                 placeholder="9876543210"
@@ -212,17 +309,188 @@ function Signup() {
                             />
 
                         </div>
+
                     </div>
 
-                    {errors.phone && (
+                    {errors.contact && (
                         <p className="text-red-500 text-sm ml-44 mt-1">
-                            {errors.phone}
+                            {errors.contact}
                         </p>
                     )}
+
                 </div>
 
-                {/* Password */}
+
+                {/* Age */}
+
                 <div>
+
+                    <div className="flex items-center gap-4">
+
+                        <label className="w-40 font-medium">
+                            Age :
+                        </label>
+
+                        <input
+                            type="number"
+                            name="age"
+                            value={form.age}
+                            onChange={handleChange}
+                            placeholder="Enter your age"
+                            className="flex-1 border border-gray-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+
+                    </div>
+
+                    {errors.age && (
+                        <p className="text-red-500 text-sm ml-44 mt-1">
+                            {errors.age}
+                        </p>
+                    )}
+
+                </div>
+
+
+                {/* Gender */}
+
+                <div>
+
+                    <div className="flex items-center gap-4">
+
+                        <label className="w-40 font-medium">
+                            Gender :
+                        </label>
+
+                        <select
+                            name="gender"
+                            value={form.gender}
+                            onChange={handleChange}
+                            className="flex-1 border border-gray-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500"
+                        >
+
+                            <option value="">
+                                Select Gender
+                            </option>
+
+                            <option value="Male">
+                                Male
+                            </option>
+
+                            <option value="Female">
+                                Female
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    {errors.gender && (
+                        <p className="text-red-500 text-sm ml-44 mt-1">
+                            {errors.gender}
+                        </p>
+                    )}
+
+                </div>
+
+
+                {/* Address */}
+
+                <div>
+
+                    <div className="flex items-start gap-4">
+
+                        <label className="w-40 font-medium pt-2">
+                            Address :
+                        </label>
+
+                        <textarea
+                            name="address"
+                            value={form.address}
+                            onChange={handleChange}
+                            placeholder="Enter your address"
+                            rows="3"
+                            className="flex-1 border border-gray-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+
+                    </div>
+
+                    {errors.address && (
+                        <p className="text-red-500 text-sm ml-44 mt-1">
+                            {errors.address}
+                        </p>
+                    )}
+
+                </div>
+
+
+                {/* City */}
+
+                <div>
+
+                    <div className="flex items-center gap-4">
+
+                        <label className="w-40 font-medium">
+                            City :
+                        </label>
+
+                        <input
+                            type="text"
+                            name="city"
+                            value={form.city}
+                            onChange={handleChange}
+                            placeholder="Enter your city"
+                            className="flex-1 border border-gray-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+
+                    </div>
+
+                    {errors.city && (
+                        <p className="text-red-500 text-sm ml-44 mt-1">
+                            {errors.city}
+                        </p>
+                    )}
+
+                </div>
+
+
+                {/* State */}
+
+                <div>
+
+                    <div className="flex items-center gap-4">
+
+                        <label className="w-40 font-medium">
+                            State :
+                        </label>
+
+                        <input
+                            type="text"
+                            name="state"
+                            value={form.state}
+                            onChange={handleChange}
+                            placeholder="Enter your state"
+                            className="flex-1 border border-gray-300 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+
+                    </div>
+
+                    {errors.state && (
+                        <p className="text-red-500 text-sm ml-44 mt-1">
+                            {errors.state}
+                        </p>
+                    )}
+
+                </div>
+
+
+                {/* Password */}
+
+                <div>
+
                     <div className="flex items-center gap-4">
 
                         <label className="w-40 font-medium">
@@ -246,6 +514,7 @@ function Signup() {
                             />
 
                         </div>
+
                     </div>
 
                     {errors.password && (
@@ -253,10 +522,14 @@ function Signup() {
                             {errors.password}
                         </p>
                     )}
+
                 </div>
 
+
                 {/* Confirm Password */}
+
                 <div>
+
                     <div className="flex items-center gap-4">
 
                         <label className="w-40 font-medium">
@@ -280,6 +553,7 @@ function Signup() {
                             />
 
                         </div>
+
                     </div>
 
                     {errors.confirmPassword && (
@@ -287,9 +561,12 @@ function Signup() {
                             {errors.confirmPassword}
                         </p>
                     )}
+
                 </div>
 
+
                 {/* Terms */}
+
                 <div className="flex items-center gap-2">
 
                     <input
@@ -311,16 +588,21 @@ function Signup() {
 
                 </div>
 
-                {/* Button */}
+
+                {/* Create Account */}
+
                 <button
-                    onClick={() => navigate("/send-otp")}
                     type="submit"
-                    className="w-full flex items-center justify-center gap-3 bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-xl font-semibold transition">
+                    className="w-full flex items-center justify-center gap-3 bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-xl font-semibold transition"
+                >
                     Create Account
+
                     <MoveRight size={20} />
+
                 </button>
 
             </form>
+
         </div>
     );
 }

@@ -15,7 +15,7 @@ const Header = () => {
                 <p className="cursor-pointer  hover:text-blue-400 text-blue-600">Contact</p>
                 <button className="cursor-pointer bg-red-700 text-white px-3 py-2 rounded-lg ">Sign In</button>
                 <button onClick={() => navigate("/create-account")}
-                className="px-5 py-2 bg-blue-500 text-white rounded-lg cursor-pointer    ">Create Account</button>
+                className="px-5 py-2 bg-blue-500 text-white rounded-lg cursor-pointer">Create Account</button>
             </div>
 
         </header>

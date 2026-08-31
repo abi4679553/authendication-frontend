@@ -1,10 +1,22 @@
 import React from "react";
-
+import { useNavigate } from "react-router-dom";
 
 const SendOtp = () => {
+
+  const navigate = useNavigate();
+
   const signupData = JSON.parse(
+
     localStorage.getItem("signupData")
+
   );
+
+  const handleSubmit = (e) => {
+    e.preventDefalut();
+    navigate("/Verify-Otp");
+
+  }
+
   const handleSendOtp = async () => {
     try {
       console.log("Button clicked");
@@ -25,8 +37,10 @@ const SendOtp = () => {
       console.log("Backend response:", data);
 
       if (data.success) {
+
         alert("OTP sent successfully!");
-      } 
+
+      }
 
     } catch (error) {
       console.log("Frontend error:", error);
@@ -61,7 +75,10 @@ const SendOtp = () => {
           />
 
           <button
-            onClick={handleSendOtp}
+            onClick={() => {
+              handleSubmit();
+              handleSendOtp();
+            }}
             className="w-full mt-5 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold"
           >
             Send OTP
