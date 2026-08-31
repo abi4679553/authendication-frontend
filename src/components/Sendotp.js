@@ -1,32 +1,38 @@
 import React from "react";
-import React, { useEffect } from 'react';
+
 
 const SendOtp = () => {
   const signupData = JSON.parse(
     localStorage.getItem("signupData")
   );
+  const handleSendOtp = async () => {
+    try {
+      console.log("Button clicked");
 
+      const response = await fetch("http://localhost:5000/send-otp", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: signupData?.email,
+          purpose: "createaccount",
+        }),
+      });
 
-   useEffect(() => {
-        fetch("http://localhost:5000/send-otp", {
-            method: "POST",
-        })
-            .then((res) => res.json())
-            .then((data) => {
-                console.log(data);
+      const data = await response.json();
 
-                if (data.success) {
-                    setForm(data.data);
-                
-                } else {
-                    alert(data.message);
-                }
-            })
-            .catch((err) => {
-                console.log("Error in fetching data:", err);
-            });
-    }, []);
+      console.log("Backend response:", data);
 
+      if (data.success) {
+        alert("OTP sent successfully!");
+      } 
+
+    } catch (error) {
+      console.log("Frontend error:", error);
+      alert("Backend connection failed");
+    }
+  };
 
   return (
     <div className="min-h-screen bg-blue-50 flex items-center justify-center">
@@ -55,6 +61,7 @@ const SendOtp = () => {
           />
 
           <button
+            onClick={handleSendOtp}
             className="w-full mt-5 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold"
           >
             Send OTP
