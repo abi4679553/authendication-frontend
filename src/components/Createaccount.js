@@ -1,13 +1,5 @@
 import React, { useState } from "react";
-import {
-    User,
-    Mail,
-    Phone,
-    Lock,
-    RotateCcwKey,
-    Sparkles,
-    MoveRight
-} from "lucide-react";
+import { User, Mail,  Phone,  Lock,  RotateCcwKey, Sparkles, MoveRight} from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 function Signup() {
