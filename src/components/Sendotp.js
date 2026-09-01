@@ -12,7 +12,7 @@ const SendOtp = () => {
   );
 
   const handleSubmit = (e) => {
-    e.preventDefalut();
+    e.preventDefault();
     navigate("/Verify-Otp");
 
   }
@@ -75,10 +75,11 @@ const SendOtp = () => {
           />
 
           <button
-            onClick={() => {
-              handleSubmit();
+            onClick={(e) => {
+              handleSubmit(e);
               handleSendOtp();
             }}
+          
             className="w-full mt-5 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold"
           >
             Send OTP
