@@ -9,82 +9,152 @@ const ForgotPassword = () => {
   const [confirmPassword, setConfirmPassword] = useState("");
 
   const [otp, setOtp] = useState("");
-  const [generatedOtp, setGeneratedOtp] = useState("");
-
   const [otpSent, setOtpSent] = useState(false);
 
-  // Send OTP
-  const handleSendOtp = (e) => {
+  const [message, setMessage] = useState("");
+
+  // =========================
+  // SEND OTP
+  // =========================
+  const handleSendOtp = async (e) => {
     e.preventDefault();
 
+    setMessage("");
+
+    // Check fields
     if (
       !email.trim() ||
       !newPassword.trim() ||
       !confirmPassword.trim()
     ) {
-      alert("All fields are required");
+      setMessage("All fields are required");
       return;
     }
 
+    // Check password match
     if (newPassword !== confirmPassword) {
-      alert("Invalid password");
+      setMessage("Password does not match");
       return;
     }
 
-    // Temporary OTP for frontend testing
-    const newOtp = Math.floor(100000 + Math.random() * 900000).toString();
+    try {
+      const response = await fetch(
+        "http://localhost:5000/send-otp",
+        {
+          method: "POST",
 
-    setGeneratedOtp(newOtp);
-    setOtpSent(true);
+          headers: {
+            "Content-Type": "application/json",
+          },
 
-    console.log("OTP:", newOtp);
+          body: JSON.stringify({
+            email: email,
+            purpose: "forgotPassword",
+          }),
+        }
+      );
 
-    alert("OTP sent successfully!");
+      const data = await response.json();
+
+      console.log("SEND OTP RESPONSE:", data);
+
+      if (data.success) {
+        setOtpSent(true);
+        setMessage("OTP sent successfully!");
+      } else {
+        setMessage(data.message);
+      }
+
+    } catch (error) {
+      console.log("SEND OTP ERROR:", error);
+      setMessage("Backend connection failed");
+    }
   };
 
-  // Submit
-  const handleSubmit = (e) => {
+
+  // =========================
+  // VERIFY OTP + CHANGE PASSWORD
+  // =========================
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
+    setMessage("");
+
+    // Check fields
     if (
       !email.trim() ||
       !newPassword.trim() ||
       !confirmPassword.trim() ||
       !otp.trim()
     ) {
-      alert("All fields are required");
+      setMessage("All fields are required");
       return;
     }
 
+    // Check password match
     if (newPassword !== confirmPassword) {
-      alert("Invalid password");
+      setMessage("Password does not match");
       return;
     }
 
-    if (otp !== generatedOtp) {
-      alert("Invalid OTP");
+    // OTP should be 6 digits
+    if (otp.length !== 6) {
+      setMessage("Invalid OTP");
       return;
     }
 
-    // Save password temporarily for login testing
-    localStorage.setItem(
-      "forgotPasswordData",
-      JSON.stringify({
-        email: email,
-        password: confirmPassword,
-      })
-    );
+    try {
+      const response = await fetch(
+        "http://localhost:5000/forgot-Password",
+        {
+          method: "POST",
 
-    alert("Password changed successfully!");
+          headers: {
+            "Content-Type": "application/json",
+          },
 
-    navigate("/Login");
+          body: JSON.stringify({
+            email: email,
+            otp: otp,
+            newpassword: newPassword,
+            confirmpassword: confirmPassword,
+          }),
+        }
+      );
+
+      const data = await response.json();
+
+      console.log("FORGOT PASSWORD RESPONSE:", data);
+
+      // Correct OTP
+      if (data.success) {
+
+        setMessage("Password changed successfully!");
+
+        // Go to Login
+        setTimeout(() => {
+          navigate("/Login");
+        }, 1500);
+
+      } else {
+
+        // Wrong OTP
+        setMessage(data.message);
+      }
+
+    } catch (error) {
+      console.log("FORGOT PASSWORD ERROR:", error);
+      setMessage("Backend connection failed");
+    }
   };
+
 
   return (
     <div className="min-h-screen bg-blue-50 flex items-center justify-center">
 
       <div className="bg-white w-full max-w-md p-8 rounded-2xl shadow-lg">
 
+        {/* Heading */}
         <h1 className="text-3xl font-bold text-center text-gray-800">
           Forgot Password
         </h1>
@@ -93,13 +163,14 @@ const ForgotPassword = () => {
           Reset your password
         </p>
 
+
         <form
-          onSubmit={handleSubmit}
+          onSubmit={otpSent ? handleSubmit : handleSendOtp}
           autoComplete="off"
           className="mt-8"
         >
 
-          {/* Email */}
+          {/* ================= EMAIL ================= */}
 
           <label className="font-medium text-gray-700">
             Email Address
@@ -108,13 +179,19 @@ const ForgotPassword = () => {
           <input
             type="email"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              setMessage("");
+            }}
             placeholder="Enter your email"
             autoComplete="off"
-            className="w-full border border-gray-300 rounded-lg px-4 py-3 mt-2 focus:outline-none focus:border-blue-500"
+            className="w-full border border-gray-300 rounded-lg
+            px-4 py-3 mt-2
+            focus:outline-none focus:border-blue-500"
           />
 
-          {/* New Password */}
+
+          {/* ================= NEW PASSWORD ================= */}
 
           <label className="font-medium text-gray-700 block mt-5">
             New Password
@@ -123,13 +200,19 @@ const ForgotPassword = () => {
           <input
             type="password"
             value={newPassword}
-            onChange={(e) => setNewPassword(e.target.value)}
+            onChange={(e) => {
+              setNewPassword(e.target.value);
+              setMessage("");
+            }}
             placeholder="Enter new password"
             autoComplete="new-password"
-            className="w-full border border-gray-300 rounded-lg px-4 py-3 mt-2 focus:outline-none focus:border-blue-500"
+            className="w-full border border-gray-300 rounded-lg
+            px-4 py-3 mt-2
+            focus:outline-none focus:border-blue-500"
           />
 
-          {/* Confirm Password */}
+
+          {/* ================= CONFIRM PASSWORD ================= */}
 
           <label className="font-medium text-gray-700 block mt-5">
             Confirm Password
@@ -138,25 +221,34 @@ const ForgotPassword = () => {
           <input
             type="password"
             value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
+            onChange={(e) => {
+              setConfirmPassword(e.target.value);
+              setMessage("");
+            }}
             placeholder="Confirm password"
             autoComplete="new-password"
-            className="w-full border border-gray-300 rounded-lg px-4 py-3 mt-2 focus:outline-none focus:border-blue-500"
+            className="w-full border border-gray-300 rounded-lg
+            px-4 py-3 mt-2
+            focus:outline-none focus:border-blue-500"
           />
 
-          {/* Send OTP */}
+
+          {/* ================= SEND OTP ================= */}
 
           {!otpSent && (
             <button
-              type="button"
-              onClick={handleSendOtp}
-              className="w-full mt-6 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold"
+              type="submit"
+              className="w-full mt-6
+              bg-blue-600 hover:bg-blue-700
+              text-white py-3 rounded-lg
+              font-semibold transition"
             >
               Send OTP
             </button>
           )}
 
-          {/* OTP */}
+
+          {/* ================= OTP ================= */}
 
           {otpSent && (
             <>
@@ -167,25 +259,51 @@ const ForgotPassword = () => {
               <input
                 type="text"
                 value={otp}
-                onChange={(e) => setOtp(e.target.value)}
+                onChange={(e) => {
+                  setOtp(e.target.value);
+                  setMessage("");
+                }}
                 placeholder="Enter 6 digit OTP"
                 maxLength={6}
                 autoComplete="off"
-                className="w-full border border-gray-300 rounded-lg px-4 py-3 mt-2 focus:outline-none focus:border-blue-500"
+                className="w-full border border-gray-300 rounded-lg
+                px-4 py-3 mt-2
+                focus:outline-none focus:border-blue-500"
               />
 
-              {/* Submit */}
+
+              {/* ================= SUBMIT ================= */}
 
               <button
                 type="submit"
-                className="w-full mt-5 bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-semibold"
+                className="w-full mt-5
+                bg-green-600 hover:bg-green-700
+                text-white py-3 rounded-lg
+                font-semibold transition"
               >
                 Submit
               </button>
             </>
           )}
 
-          {/* Back to Login */}
+
+          {/* ================= MESSAGE ================= */}
+
+          {message && (
+            <p
+              className={`text-center mt-5 font-semibold ${
+                message === "Password changed successfully!" ||
+                message === "OTP sent successfully!"
+                  ? "text-green-600"
+                  : "text-red-600"
+              }`}
+            >
+              {message}
+            </p>
+          )}
+
+
+          {/* ================= BACK TO LOGIN ================= */}
 
           <button
             type="button"
