@@ -1,6 +1,10 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
+
+  const navigate = useNavigate();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
@@ -97,9 +101,19 @@ const Login = () => {
             <button
               type="button"
               onClick={() => window.location.href = "/forgot-password"}
-              className="text-blue-600 hover:underline font-medium p-3"
+              className="text-blue-600 hover:underline font-medium p-1"
             >
-              Forgot Password?
+              Forgot Password
+            </button>
+          </div>
+
+          <div className="text-right mt-3">
+            <button
+              type="button"
+              onClick={() => navigate("/reset-password")}
+              className="text-blue-600 hover:underline font-medium p-1"
+            >
+              Reset Password
             </button>
           </div>
 
@@ -119,8 +133,8 @@ const Login = () => {
         {message && (
           <p
             className={`text-center mt-5 font-semibold ${message === "Login successfully"
-                ? "text-green-600"
-                : "text-red-600"
+              ? "text-green-600"
+              : "text-red-600"
               }`}
           >
             {message}

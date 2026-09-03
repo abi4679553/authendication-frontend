@@ -6,6 +6,7 @@ import SendOtp from "./components/Sendotp";
 import VerifyOtp from "./components/Verifyotp";
 import Login from "./components/Login";
 import ForgotPassword from "./components/Forgotpassword";
+import ResetPassword from "./components/Resetpassword";
 
 function App() {
   return (
@@ -26,6 +27,8 @@ function App() {
         <Route path="/Login" element={<Login />} />
 
         <Route path="/Forgot-Password" element={<ForgotPassword />} />
+
+        <Route path="/reset-Password" element={<ResetPassword />} />
 
 
 
