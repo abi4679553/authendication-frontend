@@ -19,6 +19,7 @@ const Login = () => {
     }
 
     try {
+
       const response = await fetch("http://localhost:5000/login", {
         method: "POST",
 
@@ -29,22 +30,61 @@ const Login = () => {
         credentials: "include",
 
         body: JSON.stringify({
-          email: email,
+          email: email.trim(),
           password: password,
         }),
       });
 
       const data = await response.json();
 
+      console.log("Login response:", data);
+
       if (data.success) {
+
         setMessage("Login successfully");
+
+        const role = data.data?.role;
+
+        console.log("User role:", role);
+
+        // Check role
+        if (!role) {
+          alert("Role not found");
+          return;
+        }
+
+        const userRole = role.toString().toLowerCase();
+
+        if (userRole === "staff") {
+
+          navigate("/Staff");
+
+        } else if (userRole === "admin") {
+
+          navigate("/Admin");
+
+        } else if (userRole === "student") {
+
+          navigate("/Student");
+
+        } else {
+
+          alert("Invalid role: " + role);
+
+        }
+
       } else {
+
         setMessage(data.message);
+
       }
 
     } catch (error) {
+
       console.log("Login error:", error);
+
       setMessage("Backend connection failed");
+
     }
   };
 
@@ -53,6 +93,7 @@ const Login = () => {
 
       <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-lg">
 
+        {/* Title */}
         <h2 className="text-3xl font-bold text-center text-gray-800 mb-8">
           Login
         </h2>
@@ -61,6 +102,7 @@ const Login = () => {
 
           {/* Email */}
           <div className="mb-5">
+
             <label className="block text-gray-700 font-medium mb-2">
               Email
             </label>
@@ -76,10 +118,12 @@ const Login = () => {
               className="w-full px-4 py-3 border border-gray-300 rounded-lg
               outline-none focus:ring-2 focus:ring-blue-500"
             />
+
           </div>
 
           {/* Password */}
           <div className="mb-6">
+
             <label className="block text-gray-700 font-medium mb-2">
               Password
             </label>
@@ -95,26 +139,33 @@ const Login = () => {
               className="w-full px-4 py-3 border border-gray-300 rounded-lg
               outline-none focus:ring-2 focus:ring-blue-500"
             />
+
           </div>
 
+          {/* Forgot Password */}
           <div className="text-right mt-3">
+
             <button
               type="button"
-              onClick={() => window.location.href = "/forgot-password"}
+              onClick={() => navigate("/Forgot-Password")}
               className="text-blue-600 hover:underline font-medium p-1"
             >
               Forgot Password
             </button>
+
           </div>
 
+          {/* Reset Password */}
           <div className="text-right mt-3">
+
             <button
               type="button"
-              onClick={() => navigate("/reset-password")}
+              onClick={() => navigate("/reset-Password")}
               className="text-blue-600 hover:underline font-medium p-1"
             >
               Reset Password
             </button>
+
           </div>
 
           {/* Login Button */}
@@ -126,22 +177,23 @@ const Login = () => {
             Login
           </button>
 
-
         </form>
 
         {/* Message */}
         {message && (
           <p
-            className={`text-center mt-5 font-semibold ${message === "Login successfully"
-              ? "text-green-600"
-              : "text-red-600"
-              }`}
+            className={`text-center mt-5 font-semibold ${
+              message === "Login successfully"
+                ? "text-green-600"
+                : "text-red-600"
+            }`}
           >
             {message}
           </p>
         )}
 
       </div>
+
     </div>
   );
 };

@@ -45,7 +45,8 @@ const VerifyOtp = () => {
                         gender: signupData?.gender,
                         address: signupData?.address,
                         city: signupData?.city,
-                        state: signupData?.state
+                        state: signupData?.state,
+                        role: signupData?.role
 
                     })
                 }

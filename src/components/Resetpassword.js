@@ -20,9 +20,7 @@ const ResetPassword = () => {
     const [resetLoading, setResetLoading] = useState(false);
 
 
-    // ==========================
-    // SEND OTP
-    // ==========================
+   
     const handleSendOtp = async () => {
 
         if (!formData.email) {

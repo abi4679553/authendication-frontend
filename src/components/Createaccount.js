@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { User, Mail,  Phone,  Lock,  RotateCcwKey, Sparkles, MoveRight} from "lucide-react";
+import { User, Mail, Phone, Lock, RotateCcwKey, Sparkles, MoveRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 function Signup() {
@@ -15,6 +15,7 @@ function Signup() {
         address: "",
         city: "",
         state: "",
+        role: "",
         password: "",
         confirmPassword: ""
     });
@@ -104,6 +105,18 @@ function Signup() {
         // State
         if (!form.state.trim()) {
             newErrors.state = "State is required";
+        }
+
+
+
+        if (!form.role.trim()) {
+            newErrors.role = "Role is required";
+        } else if (
+            form.role !== "Admin" &&
+            form.role !== "Staff" &&
+            form.role !== "Student"
+        ) {
+            newErrors.role = "Please select a valid role";
         }
 
 
@@ -476,6 +489,40 @@ function Signup() {
                         </p>
                     )}
 
+                </div>
+
+                <div className="flex">
+                    <label className="block text-gray-700 font-medium mb-2">
+                        Role :
+                    </label>
+
+                    <Lock
+                        size={18}
+                        className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                    />
+
+                    <select
+                        value={form.role}
+                        onChange={(e) =>
+                            setForm({
+                                ...form,
+                                role: e.target.value
+                            })
+                        }
+                        className="w-60 ml-36  px-4 py-3 border border-gray-300 rounded-lg
+        outline-none "
+                    >
+                        <option value="">Select Role</option>
+                        <option value="Student">Student</option>
+                        <option value="Staff">Staff</option>
+                        <option value="Admin">Admin</option>
+                    </select>
+
+                    {errors.role && (
+                        <p className="text-red-500 text-sm mt-1">
+                            {errors.role}
+                        </p>
+                    )}
                 </div>
 
 
